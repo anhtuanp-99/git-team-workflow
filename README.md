@@ -50,6 +50,8 @@ git checkout -b feature/ten-tinh-nang
 
 **Giao diện (VS Code):** Góc trái dưới cùng, click tên nhánh `main` → **Create new branch...** → nhập `feature/ten-tinh-nang`.
 
+> 🔸 *Tùy chọn:* muốn xem `main` có gì mới trước khi pull thì làm theo **bước 3.2**.
+
 ### ✅ Bước 1.2: Code, Commit và Push
 
 > ⭐ **Khuyến nghị: dùng giao diện Source Control của VS Code** để chọn từng file và ghi message tương ứng, nhanh và trực quan hơn gõ CLI.
@@ -173,6 +175,8 @@ git checkout main
   ```
 - **Giao diện:** Chuyển về `main` ở góc trái dưới → bấm icon **Pull** (mũi tên xuống thứ hai) trên Git Graph.
 
+> 🔸 *Tùy chọn:* muốn xem `main` có gì mới trước khi pull thì làm theo **bước 3.2**.
+
 ---
 
 ## 🧑‍💻 Vai trò 3: Dev2 (Người cùng làm việc trong team)
@@ -192,12 +196,15 @@ git checkout main
 
 > **Khi nào làm:** chỉ khi muốn biết người khác đã sửa gì trước khi kéo về. **Muốn kéo luôn thì bỏ qua, nhảy sang 3.3.**
 
+> 💡 **Fetch khác Pull:** `fetch` chỉ tải thông tin về để xem, **không** đổi code trong máy bạn. `pull` = `fetch` + `merge`, tức tải về và gộp luôn. Bước này dùng chung cho cả Dev1, Leader và Dev2.
+
 ```powershell
 git fetch origin
-git diff main origin/main
+git log main..origin/main --oneline   # liệt kê nhanh các commit mới
+git diff main origin/main             # xem chi tiết (khó đọc nếu dài)
 ```
 
-**Giao diện:** bấm **Fetch** (mũi tên xuống thứ nhất) → bấm đúp **Incoming Changes** (hoặc file có chữ `M`) để xem so sánh 2 ô code.
+**Giao diện (khuyên dùng để xem chi tiết):** bấm **Fetch** (mũi tên xuống thứ nhất) → bấm vào commit mới của `origin/main` (nhãn tím) → bấm vào từng file có chữ `M`/`A`/`D` để xem **2 ô so sánh**: bên trái bản cũ, bên phải bản mới, dòng đổi được tô màu.
 
 ### ✅ Bước 3.3: Kéo code mới nhất về máy (Pull)
 
